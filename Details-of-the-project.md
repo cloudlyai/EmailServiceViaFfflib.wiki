@@ -84,11 +84,11 @@ What It Does: CasesDomain manages domain logic for Case records, validating fiel
 
 Benefits: Implements the Domain Pattern, isolating Case business rules. Promotes maintainability and scalability by separating validation from service logic.
 
-## A point to note before Actual demo: …..
+
+## Final points : 
 
 This is just a Proof of Concept or a working example to show benefits of using fflib library.  Ofcourse a lot of coding best practices can still be applied on top of this.
 
-## Final points : 
 **After deployment: **
 
 Don't forget to create record in custom metadata - with same area(As of now hardcoded) used in Apex CSVEmailServiceHandler class to instantiate your service layer class( Email_Service_impl)
