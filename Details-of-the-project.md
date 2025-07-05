@@ -28,6 +28,8 @@ Receive details from external system in the form of csv attachment in the email 
 •	Firm Activity (Custom Object)
 
 5.	Schema: 
+![image](https://github.com/user-attachments/assets/ea19a83c-89ee-49d3-a7f1-0970cf31c162)
+
  
 Figure 1(Schema)
 6.	CSV File (sample that can be used)
@@ -45,26 +47,32 @@ c.	GitHub: [Link Of Project](https://github.com/cloudlyai/EmailServiceViaFfflib/
 Figure 2 (Class Diagaram)
 
 
+
 9.	Class Structure: 
 
 I.	CSVEmailServiceHandler
 What It Does: First up, CSVEmailServiceHandler is our email service entry point, automatically triggered by Salesforce to receive emails with CSV attachments. It validates the CSV file and dynamically instantiates the service class using reflection to process the data. 
 Benefits: Uses reflection for loose coupling, enabling flexible service class selection without code changes. It is reusable and can be efficiently applied to other similar functionalities.
+
 II.	EmailServUtility
 What It Does: EmailServUtility is a helper class that does file validations & provides the service class name, like Email_Service_impl, based on a configuration (e.g., business unit BFSA). It enables dynamic instantiation in the email handler. 
 Benefits: Supports configurability and loose coupling via reflection, aligning with the Dependency Inversion Principle. Centralizes service class selection via metadata, simplifying maintenance and testing.
+
 III.	Email_Service_impl
 What It Does: Email_Service_impl is the core service class that parses the CSV using , some mechanism, ensure creation of one Account and Case, and creates multiple Firm_Activity__c records. It coordinates with selectors, domain, and unit of work layers. 
 Benefits: Follows Separation of Concerns by isolating CSV processing logic. Leverages fflib factories for dependency injection, enhancing testability and modularity.
 IV.	EmailServiceAppFactory
 What It Does: EmailServiceAppFactory is our central registry, defining fflib factories to instantiate services, selectors, domains, and unit of work for Account, Case, and Firm_Activity__c processing. 
 Benefits: Implements the Factory Pattern for dependency injection, promoting loose coupling. Centralizes configuration, making it easy to swap implementations for testing or new requirements.
+
 V.	Activity_Selector
 What It Does: Activity_Selector queries Activity__c records to map ActivityCode from the CSV to their IDs, used for creating Firm_Activity__c records. 
 Benefits: Adheres to the Selector Pattern, encapsulating query logic for reusability. Supports Separation of Concerns by isolating data access from business logic.
+
 VI.	AccountsDomain
 What It Does: AccountsDomain handles domain logic for Account records, applying defaults and validation rules (e.g., for SourceSystemFirmID) before DML operations. 
 Benefits: Follows the Domain Pattern for encapsulating business logic. Ensures consistency and reusability of Account-specific rules, aligning with Separation of Concerns.
+
 VII.	CasesDomain
 What It Does: CasesDomain manages domain logic for Case records, validating fields to ensure data integrity before saving. 
 
