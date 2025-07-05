@@ -34,9 +34,11 @@ Receive details from external system in the form of csv attachment in the email 
 
  
 Figure 1(Schema)
-6.	CSV File (sample that can be used)
+
+## 6.	CSV File (sample that can be used)
+See screenShot in the end.
  
-7.	Project Structure: Mainly Consists of 
+## 7.	Project Structure: Mainly Consists of 
 a.	Classes 
 b.	Objects
 
@@ -82,11 +84,11 @@ What It Does: CasesDomain manages domain logic for Case records, validating fiel
 
 Benefits: Implements the Domain Pattern, isolating Case business rules. Promotes maintainability and scalability by separating validation from service logic.
 
-A point to note before Actual demo: …..
+## A point to note before Actual demo: …..
 
 This is just a Proof of Concept or a working example to show benefits of using fflib library.  Ofcourse a lot of coding best practices can still be applied on top of this.
 
-Final points : 
+## Final points : 
 **After deployment: **
 
 Don't forget to create record in custom metadata - with same area(As of now hardcoded) used in Apex CSVEmailServiceHandler class to instantiate your service layer class( Email_Service_impl)
