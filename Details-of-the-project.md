@@ -53,7 +53,8 @@ Figure 2 (Class Diagaram)
 
 
 
-## 9.	Class Structure: 
+## 9.	Class Structure details: 
+key classes are :
 
 ### I.	CSVEmailServiceHandler
 What It Does: First up, CSVEmailServiceHandler is our email service entry point, automatically triggered by Salesforce to receive emails with CSV attachments. It validates the CSV file and dynamically instantiates the service class using reflection to process the data. 
