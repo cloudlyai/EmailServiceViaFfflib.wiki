@@ -8,7 +8,7 @@
 ## 2.	What is Separation of Concern Design Principle?
 It is a design principle that divides a program (application code) into distinct sections where each section addresses a separate concern or responsibility. Each module should have a single, well-defined purpose and minimal overlap with other modules.
 
-3.	Key benefits:
+## 3.	Key benefits:
  
 •	Maintainability - Changes to one concern don't ripple through unrelated parts of the system.
 
@@ -51,32 +51,33 @@ Figure 2 (Class Diagaram)
 
 
 
-9.	Class Structure: 
+## 9.	Class Structure: 
 
-I.	CSVEmailServiceHandler
+### I.	CSVEmailServiceHandler
 What It Does: First up, CSVEmailServiceHandler is our email service entry point, automatically triggered by Salesforce to receive emails with CSV attachments. It validates the CSV file and dynamically instantiates the service class using reflection to process the data. 
 Benefits: Uses reflection for loose coupling, enabling flexible service class selection without code changes. It is reusable and can be efficiently applied to other similar functionalities.
 
-II.	EmailServUtility
+### II.	EmailServUtility
 What It Does: EmailServUtility is a helper class that does file validations & provides the service class name, like Email_Service_impl, based on a configuration (e.g., business unit BFSA). It enables dynamic instantiation in the email handler. 
 Benefits: Supports configurability and loose coupling via reflection, aligning with the Dependency Inversion Principle. Centralizes service class selection via metadata, simplifying maintenance and testing.
 
-III.	Email_Service_impl
+### III.	Email_Service_impl
 What It Does: Email_Service_impl is the core service class that parses the CSV using , some mechanism, ensure creation of one Account and Case, and creates multiple Firm_Activity__c records. It coordinates with selectors, domain, and unit of work layers. 
 Benefits: Follows Separation of Concerns by isolating CSV processing logic. Leverages fflib factories for dependency injection, enhancing testability and modularity.
-IV.	EmailServiceAppFactory
+
+### IV.	EmailServiceAppFactory
 What It Does: EmailServiceAppFactory is our central registry, defining fflib factories to instantiate services, selectors, domains, and unit of work for Account, Case, and Firm_Activity__c processing. 
 Benefits: Implements the Factory Pattern for dependency injection, promoting loose coupling. Centralizes configuration, making it easy to swap implementations for testing or new requirements.
 
-V.	Activity_Selector
+### V.	Activity_Selector
 What It Does: Activity_Selector queries Activity__c records to map ActivityCode from the CSV to their IDs, used for creating Firm_Activity__c records. 
 Benefits: Adheres to the Selector Pattern, encapsulating query logic for reusability. Supports Separation of Concerns by isolating data access from business logic.
 
-VI.	AccountsDomain
+### VI.	AccountsDomain
 What It Does: AccountsDomain handles domain logic for Account records, applying defaults and validation rules (e.g., for SourceSystemFirmID) before DML operations. 
 Benefits: Follows the Domain Pattern for encapsulating business logic. Ensures consistency and reusability of Account-specific rules, aligning with Separation of Concerns.
 
-VII.	CasesDomain
+### VII.	CasesDomain
 What It Does: CasesDomain manages domain logic for Case records, validating fields to ensure data integrity before saving. 
 
 Benefits: Implements the Domain Pattern, isolating Case business rules. Promotes maintainability and scalability by separating validation from service logic.
