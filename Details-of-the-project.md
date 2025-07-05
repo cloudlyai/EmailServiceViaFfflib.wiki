@@ -10,10 +10,15 @@ It is a design principle that divides a program (application code) into distinct
 
 3.	Key benefits: 
 •	Maintainability - Changes to one concern don't ripple through unrelated parts of the system.
+
 •	Testability - Individual components can be tested in isolation without complex setup.
+
 •	Reusability - Well-separated modules can be e	asily reused across different parts of the application.
+
 •	Readability - Code is easier to understand when each module has a clear, single responsibility.
+
 •	Parallel Development - Different team members can work on separate concerns simultaneously without conflicts.
+
 •	Reduced Duplication - Centralizing related functionality prevents code repetition and ensures single source of truth
 
 4.	Use Case Details: 
