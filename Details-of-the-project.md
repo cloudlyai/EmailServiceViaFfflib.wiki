@@ -1,14 +1,15 @@
 
-Implement Separation of Concern (SoC) design Principal using fflib Common Library: Salesforce- Practical Example 
+# Implement Separation of Concern (SoC) design Principal using fflib Common Library: Salesforce- Practical Example 
 
-1.	Use Case: 
+## 1.	Use Case: 
 •	Receive email with Csv attachment in Salesforce via Apex Email Service 
 •	Parse the Csv and populate data in Salesforce objects (Standard + custom)
 
-2.	What is Separation of Concern Design Principle?
+## 2.	What is Separation of Concern Design Principle?
 It is a design principle that divides a program (application code) into distinct sections where each section addresses a separate concern or responsibility. Each module should have a single, well-defined purpose and minimal overlap with other modules.
 
-3.	Key benefits: 
+3.	Key benefits:
+ 
 •	Maintainability - Changes to one concern don't ripple through unrelated parts of the system.
 
 •	Testability - Individual components can be tested in isolation without complex setup.
@@ -21,26 +22,28 @@ It is a design principle that divides a program (application code) into distinct
 
 •	Reduced Duplication - Centralizing related functionality prevents code repetition and ensures single source of truth
 
-4.	Use Case Details: 
+## 4.	Use Case Details: 
+
 Receive details from external system in the form of csv attachment in the email and create records of following Intact objects using email service.
 •	Account
 •	Contact 
 •	Firm Activity (Custom Object)
 
-5.	Schema: 
+## 5.	Schema: 
 ![image](https://github.com/user-attachments/assets/ea19a83c-89ee-49d3-a7f1-0970cf31c162)
 
  
 Figure 1(Schema)
 6.	CSV File (sample that can be used)
  
-7.	Project Structure: 
+7.	Project Structure: Mainly Consists of 
 a.	Classes 
 b.	Objects
+
 c.	GitHub: [Link Of Project](https://github.com/cloudlyai/EmailServiceViaFfflib/tree/main/force-app/main/default/)
 
 
-8.	Class Diagram 
+## 8.	Class Diagram 
 ![image](https://github.com/user-attachments/assets/33749a1c-fe78-4fd5-bdce-e9b44e10bc93)
 
   
