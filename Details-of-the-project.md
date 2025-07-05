@@ -81,3 +81,17 @@ Benefits: Implements the Domain Pattern, isolating Case business rules. Promotes
 A point to note before Actual demo: …..
 
 This is just a Proof of Concept or a working example to show benefits of using fflib library.  Ofcourse a lot of coding best practices can still be applied on top of this.
+
+Final points : 
+**After deployment: **
+
+Don't forget to create record in custom metadata - with same area(As of now hardcoded) used in Apex CSVEmailServiceHandler class to instantiate your service layer class( Email_Service_impl)
+
+Secondly,  create few sample Activity records with name field populated with some sameple values for e.g. Investment, CarInsurace in separate records
+This will be used to create records in junction objects. If activity tab is not created. Create that first.
+
+Thirdly create CSV file as shown below and video
+![image](https://github.com/user-attachments/assets/11dad54e-2afd-4a0b-b32c-786170931800)
+
+Lastly create Email service along with its address(Child) as shown in video ensure it can receive attachments(atleast text) by choosing right setting
+
